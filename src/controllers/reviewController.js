@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 // but store using English field names for consistency.
 
 const Review = mongoose.models.Review || mongoose.model("Review", new mongoose.Schema({
-  
+
   gameId: { type: mongoose.Schema.Types.ObjectId, ref: "Game", required: true }, // Reference to Game
   text: { type: String, required: true, maxlength: 500 }, // Review text (Max 500 characters)
   score: { type: Number, required: true, min: 1, max: 5 }, // Rating 1-5
@@ -66,64 +66,64 @@ exports.deleteReview = async (req, res) => {
 // Post] create a new review
 export const createReview = async (req, res) => {
   try {
-      // Map Spanish keys to English field names
-      const payload = { ...req.body };
-      if (payload.textoReseña !== undefined) payload.text = payload.textoReseña;
-      if (payload.puntuacion !== undefined) payload.score = payload.puntuacion;
-      if (payload.horasJugadas !== undefined) payload.hoursPlayed = payload.horasJugadas;
-      if (payload.dificultad !== undefined) payload.difficulty = payload.dificultad;
-      if (payload.juegoId !== undefined) payload.gameId = payload.juegoId;
-    
-        // Create a Review using the normalized payload
-        const newReview = new Review(payload);
+    // Map Spanish keys to English field names
+    const payload = { ...req.body };
+    if (payload.textoReseña !== undefined) payload.text = payload.textoReseña;
+    if (payload.puntuacion !== undefined) payload.score = payload.puntuacion;
+    if (payload.horasJugadas !== undefined) payload.hoursPlayed = payload.horasJugadas;
+    if (payload.dificultad !== undefined) payload.difficulty = payload.dificultad;
+    if (payload.juegoId !== undefined) payload.gameId = payload.juegoId;
 
-        // Why does this fails so much im gonna kms
-        const savedReview = await newReview.save();
+    // Create a Review using the normalized payload
+    const newReview = new Review(payload);
 
-        // If successful, return 201 with the saved review
-        res.status(201).json(savedReview);
-    } catch (error) {
-        console.error("❌ ERROR AL GUARDAR RESEÑA EN BD:", error);
+    // Why does this fails so much im gonna kms
+    const savedReview = await newReview.save();
 
-        // Error 400 if validation error
-        if (error.name === 'ValidationError') {
-            return res.status(400).json({ message: error.message });
-        }
+    // If successful, return 201 with the saved review
+    res.status(201).json(savedReview);
+  } catch (error) {
+    console.error("❌ ERROR AL GUARDAR RESEÑA EN BD:", error);
 
-        // Error 500 if server error
-        res.status(500).json({ message: 'Error del servidor al guardar la reseña.' });
+    // Error 400 if validation error
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: error.message });
     }
+
+    // Error 500 if server error
+    res.status(500).json({ message: 'Error del servidor al guardar la reseña.' });
+  }
 };
 
 // [PUT] update an existing review
 export const updateReview = async (req, res) => {
-    try {
-        // Normalize Spanish request body fields to English model fields
-        const payload = { ...req.body };
-        if (payload.textoReseña !== undefined) payload.text = payload.textoReseña;
-        if (payload.puntuacion !== undefined) payload.score = payload.puntuacion;
-        if (payload.horasJugadas !== undefined) payload.hoursPlayed = payload.horasJugadas;
-        if (payload.dificultad !== undefined) payload.difficulty = payload.dificultad;
+  try {
+    // Normalize Spanish request body fields to English model fields
+    const payload = { ...req.body };
+    if (payload.textoReseña !== undefined) payload.text = payload.textoReseña;
+    if (payload.puntuacion !== undefined) payload.score = payload.puntuacion;
+    if (payload.horasJugadas !== undefined) payload.hoursPlayed = payload.horasJugadas;
+    if (payload.dificultad !== undefined) payload.difficulty = payload.dificultad;
 
-        const updatedReview = await Review.findByIdAndUpdate(
-            req.params.id,
-            payload,
-            { new: true }
-        );
-        if (!updatedReview) return res.status(404).json({ message: 'Reseña no encontrada' });
-        res.json(updatedReview);
-    } catch (error) {
-        res.status(400).json({ message: error.message });
-    }
+    const updatedReview = await Review.findByIdAndUpdate(
+      req.params.id,
+      payload,
+      { new: true }
+    );
+    if (!updatedReview) return res.status(404).json({ message: 'Reseña no encontrada' });
+    res.json(updatedReview);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 };
 
 // [DELETE] a review
 export const deleteReview = async (req, res) => {
-    try {
-        const deletedReview = await Review.findByIdAndDelete(req.params.id);
-        if (!deletedReview) return res.status(404).json({ message: 'Reseña no encontrada' });
-        res.status(204).json();
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+  try {
+    const deletedReview = await Review.findByIdAndDelete(req.params.id);
+    if (!deletedReview) return res.status(404).json({ message: 'Reseña no encontrada' });
+    res.status(204).json();
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
