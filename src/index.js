@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { connectDB } from './db.js';
-import gamesRoutes from './routes/gamesRoutes.js';
+import { connectDB } from './config/db.js';
+import gamesRoutes from './routes/gameRoutes.js';
 import reviewsRoutes from './routes/reviewRoutes.js';
 
 // --- Initial settings ---
@@ -17,7 +17,7 @@ app.use(cors());
 app.use(express.json());
 
 // --- Use api routes ---
-app.use('/api', gamesRoutes); 
+app.use('/api', gamesRoutes);
 app.use('/api', reviewsRoutes);
 
 // --- Test route ---

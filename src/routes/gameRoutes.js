@@ -1,13 +1,13 @@
 import { Router } from 'express';
 
 // The order is important... keep it like that or theres gonna be 351354 errors lol
-import { 
+import {
     createGame,
     getGames,
     getGame,
-    updateGame, 
-    deleteGame 
-} from '../controllers/games.controller.js';
+    updateGame,
+    deleteGame
+} from '../controllers/gameController.js';
 
 const router = Router();
 

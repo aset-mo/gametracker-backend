@@ -54,14 +54,7 @@ export const getReviewsByGame = async (req, res) => {
 };
 
 // Eliminar reseña
-exports.deleteReview = async (req, res) => {
-  try {
-    await Review.findByIdAndDelete(req.params.id);
-    res.json({ message: "Reseña eliminada" });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
+// (removed CommonJS-style export; using ES module `export const deleteReview` later in file)
 
 // Post] create a new review
 export const createReview = async (req, res) => {
